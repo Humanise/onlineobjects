@@ -3,6 +3,7 @@ package dk.in2isoft.onlineobjects.apps.developer;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -121,7 +122,7 @@ public class DeveloperController extends ApplicationController {
 
 	@Override
 	public boolean isAllowed(Request request) {
-		return configurationService.isDevelopmentMode();
+		return configurationService.isDevelopmentMode() || configurationService.isTestMode();
 	}
 
 	@Path("not-found")
@@ -214,6 +215,19 @@ public class DeveloperController extends ApplicationController {
 		doc.addField("title", Strings.generateRandomString(10));
 		doc.addField("vector", intelligence.vectorize("test"));
 		solr.add(Collection.knowledge, doc);
+	}
+
+	@Path(of = "test/email/<any>")
+	public void testEmail(Request request) throws IOException, NotFoundException {
+		String[] path = request.getLocalPath();
+
+		File dir = configurationService.getTempDir();
+		File file = new File(dir, path[2]);
+		if (file.exists()) {
+			Files.copy(file.toPath(), request.getResponse().getOutputStream());
+		} else {
+			throw new NotFoundException();
+		}
 	}
 
 	@Path("dav")
