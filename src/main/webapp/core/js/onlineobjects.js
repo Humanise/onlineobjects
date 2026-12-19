@@ -280,4 +280,4 @@ hui.on(['hui.ui'], () => {
   })
 });
 
-hui.define('oo');
+hui.define('oo', window.oo);

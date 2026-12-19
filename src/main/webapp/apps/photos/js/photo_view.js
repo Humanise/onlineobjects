@@ -1,11 +1,11 @@
-var photoView = {
+hui.control({
   imageId : null,
   editable : false,
   username : null,
 
   $ready : function() {
-    var data = hui.get.firstByClass(document.body, 'js-data');
-
+    var data = hui.query('.js-data').get();
+    console.log(data)
     this.editable = data.getAttribute('data-editable') == 'true';
     this.imageId = parseInt(data.getAttribute('data-id'),10);
     this.username = data.getAttribute('data-username');
@@ -356,6 +356,4 @@ var photoView = {
       }
     });
   }
-};
-
-hui.ui.listen(photoView);
+});

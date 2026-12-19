@@ -33,6 +33,7 @@
     <property name="imageService" ref="imageService" />
     <property name="personService" ref="personService" />
     <property name="photos" ref="photos" />
+    <property name="configurationService" ref="configurationService"/>
   </bean>
 
   <bean id="photosUserView" class="dk.in2isoft.onlineobjects.apps.photos.views.PhotosUserView" scope="request">
