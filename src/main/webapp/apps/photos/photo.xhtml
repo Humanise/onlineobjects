@@ -12,6 +12,10 @@
 
     <ui:define name="title">#{photosPhotoView.image.name} - </ui:define>
 
+    <ui:define name="head">
+      <link rel="canonical" href="#{photosPhotoView.canonicalUrl}"/>
+    </ui:define>
+
     <ui:define name="body">
       <c:if test="#{not empty photosPhotoView.image}">
       <span class="js-data"

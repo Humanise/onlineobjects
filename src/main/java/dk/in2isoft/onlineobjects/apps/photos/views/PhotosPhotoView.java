@@ -9,8 +9,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-import jakarta.faces.model.SelectItem;
-
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.StopWatch;
 import org.apache.logging.log4j.LogManager;
@@ -41,6 +39,7 @@ import dk.in2isoft.onlineobjects.model.Property;
 import dk.in2isoft.onlineobjects.model.Relation;
 import dk.in2isoft.onlineobjects.model.User;
 import dk.in2isoft.onlineobjects.model.Word;
+import dk.in2isoft.onlineobjects.services.ConfigurationService;
 import dk.in2isoft.onlineobjects.services.PersonService;
 import dk.in2isoft.onlineobjects.ui.Request;
 import dk.in2isoft.onlineobjects.ui.jsf.model.GalleryLink;
@@ -50,6 +49,7 @@ import dk.in2isoft.onlineobjects.util.Messages;
 import dk.in2isoft.onlineobjects.util.images.ImageInfo;
 import dk.in2isoft.onlineobjects.util.images.ImageService;
 import dk.in2isoft.onlineobjects.util.images.ImageTransformation;
+import jakarta.faces.model.SelectItem;
 
 public class PhotosPhotoView extends AbstractView {
 
@@ -59,6 +59,7 @@ public class PhotosPhotoView extends AbstractView {
 	private SecurityService securityService;
 	private ImageService imageService;
 	private PersonService personService;
+	private ConfigurationService configurationService;
 	private Photos photos;
 
 	private String language;
@@ -88,6 +89,7 @@ public class PhotosPhotoView extends AbstractView {
 
 	private Size size;
 
+	@Override
 	public void before(Request request) throws Exception {
 		{
 			String[] path = request.getLocalPath();
@@ -285,6 +287,12 @@ public class PhotosPhotoView extends AbstractView {
 		return sb.toString();
 	}
 
+	public String getCanonicalUrl() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("/photo/").append(image.getId()).append(".html");
+		return configurationService.getApplicationContext("photos", sb.toString(), getRequest());
+	}
+
 	private String preview;
 
 	public String getPreview() {
@@ -428,6 +436,10 @@ public class PhotosPhotoView extends AbstractView {
 
 	public void setPersonService(PersonService personService) {
 		this.personService = personService;
+	}
+
+	public void setConfigurationService(ConfigurationService configurationService) {
+		this.configurationService = configurationService;
 	}
 
 	public void setPhotos(Photos helper) {
