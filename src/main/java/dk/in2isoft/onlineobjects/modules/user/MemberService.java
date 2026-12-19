@@ -533,7 +533,7 @@ public class MemberService {
 		url.append(context);
 		// TODO: Get users preferred language
 		url.append("/en/" + AccountController.EMAIL_CONFIRM_CHANGE_PATH + "?key=");
-		url.append(key);
+		url.append(Strings.encodeURL(key));
 
 		Map<String,Object> parms = new HashMap<>();
 		String fullName = getFullName(user, operator);
